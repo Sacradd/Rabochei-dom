@@ -1,0 +1,65 @@
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://yandex.ru https://yastatic.net https://awaps.yandex.net; script-src-elem 'self' https://mc.yandex.ru https://yastatic.net; script-src-attr 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://mc.yandex.ru; connect-src 'self' https://mc.yandex.ru wss://mc.yandex.ru; frame-src 'self' https://mc.yandex.ru; object-src 'none'; base-uri 'self';"
+</IfModule>
+
+
+
+
+# Остальной ваш .htaccess без изменений...
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Avoid redirect loops behind nginx proxy.
+  # Keep one canonical host and protocol in target URL.
+  RewriteCond %{HTTP_HOST} ^www\.rabochei-dom\.ru$ [NC]
+  RewriteRule ^ https://rabochei-dom.ru%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [L,R=301]
+</IfModule>
+
+Options -Indexes
+
+<FilesMatch "(^\.htaccess|\.git|\.env|composer\.json|composer\.lock|package\.json|package-lock\.json)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_mime.c>
+  AddType text/css .css
+  AddType application/javascript .js
+  AddType image/svg+xml .svg
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteCond %{HTTP_REFERER} !^$
+  RewriteCond %{HTTP_REFERER} !^https://(www\.)?rabochei-dom\.ru/ [NC]
+  RewriteCond %{HTTP_REFERER} !^https://(www\.)?google\.com/ [NC]
+  RewriteCond %{HTTP_REFERER} !^https://(www\.)?bing\.com/ [NC]
+  RewriteCond %{HTTP_REFERER} !^https://(www\.)?yandex\.(com|ru)/ [NC]
+  RewriteRule \.(jpe?g|png|gif|webp|svg)$ - [F,NC,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+</IfModule>
+
+<IfModule mod_php.c>
+  php_value upload_max_filesize 10M
+  php_value post_max_size 10M
+  php_value max_execution_time 60
+  php_value max_input_time 60
+</IfModule>
+

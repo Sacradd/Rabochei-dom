@@ -1,0 +1,28 @@
+---
+description: Require AI agents to log every change
+alwaysApply: true
+---
+
+# AI Change Logging Rule
+
+For every code/content/config change made by any language model or AI agent:
+
+1. Always append a new entry to `logs/ai-change-log.md`.
+2. Never rewrite or delete previous log entries.
+3. Use local date/time in format `YYYY-MM-DD HH:mm`.
+4. Record:
+   - changed files;
+   - what was changed;
+   - why the change was made.
+
+Use this template:
+
+```md
+## YYYY-MM-DD HH:mm
+- Agent: <name/model>
+- Files: `path/file1`, `path/file2`
+- Changes: <short summary of edits>
+- Reason: <goal/bug/task>
+```
+
+If no files were changed, do not create a log entry.

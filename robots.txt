@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /*.json$
+Disallow: /node_modules/
+Disallow: /.idea/
+Disallow: /.git/
+
+Sitemap: https://rabochei-dom.ru/sitemap.xml

@@ -1,0 +1,10 @@
+# IDE
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs (optional: раскомментируйте, если не хотите версионировать логи)
+# logs/

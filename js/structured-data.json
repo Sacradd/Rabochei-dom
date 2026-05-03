@@ -1,0 +1,33 @@
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Рабочий дом",
+  "description": "Помогаем людям в трудной жизненной ситуации в Ногинске и соседних городах: предоставляем проживание, питание, помощь с документами и трудоустройством.",
+  "telephone": "+79858242525",
+  "url": "https://rabochei-dom.ru",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Ногинск",
+    "addressRegion": "Московская область",
+    "addressCountry": "RU",
+    "streetAddress": "ул 1-ый текстильный"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 55.85,
+    "longitude": 38.45
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Ногинск" },
+    { "@type": "City", "name": "Электросталь" },
+    { "@type": "City", "name": "Павловский Посад" },
+    { "@type": "City", "name": "Орехово-Зуево" },
+    { "@type": "City", "name": "Балашиха" },
+    { "@type": "City", "name": "Щелково" }
+  ],
+  "openingHours": "Mo-Su 00:00-23:59",
+  "priceRange": "Бесплатно",
+  "sameAs": [
+    "https://max.ru/u/f9LHodD0cOInQozrDHcIq7_uw_bCk-depJ8sJr4lGf52OKfoUai2BZK-9FE"
+  ]
+}
