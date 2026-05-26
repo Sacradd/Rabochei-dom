@@ -20,6 +20,10 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   const modal = document.getElementById('imageModal');
+  if (!modal) {
+    return;
+  }
+
   const modalGallery = modal.querySelector('.modal__gallery');
   const modalClose = modal.querySelector('.modal__close');
   const modalBackdrop = modal.querySelector('.modal__backdrop');
@@ -80,10 +84,10 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-  // Отслеживание кликов по кнопке "Позвоните нам"
-  document.querySelectorAll('a[href^="tel:"]').forEach(function(link) {
-    link.addEventListener('click', function() {
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href^="tel:"]');
+    if (link && typeof ym === 'function') {
       ym(108433639, 'reachGoal', 'call_button_click');
-    });
+    }
   });
 });

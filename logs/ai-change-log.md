@@ -55,3 +55,21 @@ This file stores chronological records of all changes made by AI assistants.
 - Files: `.gitignore`, `logs/ai-change-log.md`
 - Changes: Added root `.gitignore` (IDE `.idea/`, typical OS junk) to keep the repo clean once Git is initialized.
 - Reason: Prepare rabochei-dom.ru for Git-based version control and rollbacks.
+
+## 2026-05-03 15:06
+- Agent: Cursor AI assistant
+- Files: `.git/` (локальный репозиторий), `css/style.css`, `index.html`, `logs/ai-change-log.md`
+- Changes: Инициализирован Git (`main`), добавлен remote `origin` → `https://github.com/Sacradd/Rabochei-dom.git`, выполнено объединение с удалённой веткой с `--allow-unrelated-histories`, конфликты в `css/style.css` и `index.html` разрешены в пользу локальной версии, выполнен `git push -u origin main`.
+- Reason: Перенести актуальный локальный сайт rabochei-dom.ru на GitHub-репозиторий пользователя.
+
+## 2026-05-03 15:25
+- Agent: Codex 5.3
+- Files: `.cursor/rules/post-change-deploy-reminder.mdc`, `logs/ai-change-log.md`
+- Changes: Added an always-applied Cursor rule that forces a short post-edit checklist (git status/add/commit/push, hosting panel upload, live verification) tailored to the project's manual drag-and-drop deployment flow.
+- Reason: Make post-change actions consistent and prevent missed steps during release by a junior workflow.
+
+## 2026-05-26 12:00
+- Agent: Cursor AI assistant
+- Files: `privacy.html`, `js/cookie-consent.js`, `js/metrika.js`, `js/app.js`, `css/style.css`, `index.html`, `elektrostal.html`, `pavlovskiy-posad.html`, `orekhovo-zuevo.html`, `sitemap.xml`, `logs/ai-change-log.md`
+- Changes: Added cookie consent banner (accept/decline), Yandex Metrika loads only after consent, privacy policy page for operator ИП Баринов Максим Сергеевич, footer links on all pages, removed immediate Metrika/noscript from head.
+- Reason: Comply with Russian personal data law (152-FZ) requirements for analytics cookies and user consent.
