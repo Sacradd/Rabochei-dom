@@ -90,4 +90,19 @@ document.addEventListener('DOMContentLoaded', function() {
       ym(108433639, 'reachGoal', 'call_button_click');
     }
   });
+
+  var contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      var consent = contactForm.querySelector('input[name="pd_consent"]');
+      if (!consent || !consent.checked) {
+        e.preventDefault();
+        alert('Для отправки заявки необходимо дать согласие на обработку персональных данных.');
+        return;
+      }
+      e.preventDefault();
+      alert('Спасибо! Мы свяжемся с вами в ближайшее время.');
+      contactForm.reset();
+    });
+  }
 });

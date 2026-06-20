@@ -291,6 +291,10 @@
           <div class="form-group">
             <input type="tel" name="phone" placeholder="Ваш телефон" required class="form-control" pattern="\+7\s?\(?[489][0-9]{2}\)?[\s\-]*[0-9]{3}[\s\-]*[0-9]{2}[\s\-]*[0-9]{2}$">
           </div>
+          <label class="form-consent">
+            <input type="checkbox" name="pd_consent" required value="1">
+            <span>Я даю согласие на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener noreferrer">Политикой конфиденциальности</a>.</span>
+          </label>
           <button type="submit" class="btn btn--large btn--primary">Получить консультацию</button>
         </form>
       </div>
@@ -318,7 +322,7 @@
         </div>
       </div>
       <div class="footer__bottom">
-        <p>&copy; 2026 ИП Баринов М.С. · <a href="privacy.html">Политика конфиденциальности</a></p>
+        <p>&copy; 2026 ИП Баринов М.С. · <a href="privacy.html">Политика конфиденциальности</a> · <a href="cookies.html">Политика cookie</a> · <a href="#" data-cookie-settings>Настройки cookie</a></p>
       </div>
     </div>
   </footer>
@@ -331,6 +335,7 @@
     </div>
   </div>
 
+  <script src="js/legal-config.js"></script>
   <script src="js/metrika.js"></script>
   <script src="js/cookie-consent.js"></script>
   <script src="js/app.js"></script>

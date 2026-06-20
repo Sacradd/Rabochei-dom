@@ -1017,16 +1017,32 @@ section.catalog {
 .cookie-banner__inner {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: var(--spacing-md);
 }
 
+.cookie-banner__content {
+  flex: 1 1 320px;
+}
+
+.cookie-banner__title {
+  margin: 0 0 var(--spacing-xs);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
 .cookie-banner__text {
-  flex: 1 1 280px;
-  margin: 0;
+  margin: 0 0 var(--spacing-sm);
   font-size: 0.9375rem;
   line-height: 1.5;
+}
+
+.cookie-banner__hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  opacity: 0.85;
 }
 
 .cookie-banner__text a {
@@ -1042,7 +1058,81 @@ section.catalog {
 }
 
 body.cookie-banner-visible {
-  padding-bottom: 7rem;
+  padding-bottom: 9rem;
+}
+
+.cookie-table-wrap {
+  overflow-x: auto;
+  margin: 0 0 var(--spacing-md);
+}
+
+.cookie-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.cookie-table th,
+.cookie-table td {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.cookie-table th {
+  background: rgba(0, 0, 0, 0.04);
+  font-weight: 600;
+}
+
+.cookie-table code {
+  font-size: 0.8125rem;
+  word-break: break-word;
+}
+
+.consent-quote {
+  margin: 0 0 var(--spacing-md);
+  padding: var(--spacing-md);
+  border-left: 4px solid var(--color-primary);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.consent-quote p {
+  margin: 0;
+}
+
+.footer__bottom a[data-cookie-settings] {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.9;
+  text-decoration: underline;
+}
+
+.footer__bottom a[data-cookie-settings]:hover {
+  color: var(--color-accent);
+}
+
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-md) 0;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.form-consent input {
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.form-consent a {
+  color: var(--color-primary);
 }
 
 .privacy-page {

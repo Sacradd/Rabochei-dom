@@ -68,8 +68,15 @@ This file stores chronological records of all changes made by AI assistants.
 - Changes: Added an always-applied Cursor rule that forces a short post-edit checklist (git status/add/commit/push, hosting panel upload, live verification) tailored to the project's manual drag-and-drop deployment flow.
 - Reason: Make post-change actions consistent and prevent missed steps during release by a junior workflow.
 
-## 2026-05-26 12:00
+## 2026-06-15 12:30
 - Agent: Cursor AI assistant
-- Files: `privacy.html`, `js/cookie-consent.js`, `js/metrika.js`, `js/app.js`, `css/style.css`, `index.html`, `elektrostal.html`, `pavlovskiy-posad.html`, `orekhovo-zuevo.html`, `sitemap.xml`, `logs/ai-change-log.md`
-- Changes: Added cookie consent banner (accept/decline), Yandex Metrika loads only after consent, privacy policy page for operator ИП Баринов Максим Сергеевич, footer links on all pages, removed immediate Metrika/noscript from head.
-- Reason: Comply with Russian personal data law (152-FZ) requirements for analytics cookies and user consent.
+- Files: `.cursor/pending/pd-compliance-followup.md`, `.cursor/rules/pd-compliance-followup.mdc`
+- Changes: Added pending follow-up note and Cursor rule for tomorrow — INN/OGRNIP, deploy, prod verification, RKN notification.
+- Reason: User asked to save context to return to PD/cookie compliance work the next day.
+
+## 2026-06-15 12:00
+- Agent: Cursor AI assistant
+- Files: `js/legal-config.js`, `js/legal-render.js`, `js/cookie-consent.js`, `js/app.js`, `privacy.html`, `cookies.html`, `index.html`, `elektrostal.html`, `pavlovskiy-posad.html`, `orekhovo-zuevo.html`, `css/style.css`, `sitemap.xml`, `logs/ai-change-log.md`
+- Changes: Full 152-FZ compliance pack — expanded privacy policy (v2.0), new cookie policy page with consent text and cookie table, consent logging (timestamp + policy versions in localStorage), cookie settings reset in footer, re-prompt on policy version change, legal config centralization, form consent checkbox template in commented CTA block.
+- Reason: User requested maximum compliance with Russian personal data and cookie consent requirements to avoid regulatory issues.
+
